@@ -33,7 +33,7 @@ ik_llama.cpp benchmark.
 | Component | Tested configuration |
 |---|---|
 | GPUs | NVIDIA P104-100 8 GB; 5, 6 or 12 GPUs used per model depending on configuration |
-| GPU power limit | **90 W per GPU**, versus the **stock 180 W** power limit |
+| GPU power limit | 90 W per GPU |
 | GPU connection | **PCIe Gen1 ×1 per GPU** through risers |
 | Model storage | **Samsung PM981 512 GB NVMe SSD**, mounted at `/mnt/pm981`; GGUF files under `/mnt/pm981/models` |
 | Software | Modified llama.cpp b11429, `TurboPrefill_llama.cpp_b11429_v2.2m` |
@@ -425,10 +425,7 @@ directories are published directly so `summary.md`, `results.csv`,
 
 ## Summary
 
-- **Parallel GPU Weight Loading** reduced model startup/loading time
-  by **2.88–3.71×** on the tested PCIe Gen1 ×1 multi-GPU system,
-  saving **11m 32s** across four sequential model loads. It does
-  **not** accelerate prefill or decode.
+- **Parallel GPU Weight Loading** reduced model startup/loading time by **2.88–3.71×** in the tested multi-GPU configurations, saving **11m 32s** across four sequential model loads. Inference performance remains unchanged.
 - **Energy Efficiency:** Parallel GPU Weight Loading accelerated
   the main GPU weight transfer stage by **4.5×** while
   **reducing energy consumption by 2.38×**, based on total
