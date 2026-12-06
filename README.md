@@ -42,12 +42,7 @@ ik_llama.cpp benchmark.
 | Prompt lengths | 512, 1024, 2048 and 8192 tokens |
 | Generation | 128 output tokens requested per test |
 
-The hardware deliberately represents a bandwidth-constrained multi-GPU
-setup. **PCIe Gen1 ×1 is a major bottleneck for model-weight
-transfers**, and the P104-100 cards were additionally limited to **90 W
-instead of their stock 180 W power limit**. The results therefore
-describe this exact test system; they are not a universal loading-speed
-or inference-speed guarantee.
+Parallel GPU Weight Loading enables the utilization of storage bandwidth exceeding the data transfer bandwidth of an individual GPU.
 
 Each benchmark directory contains the raw benchmark output,
 `results.csv`, `summary.md`, exact launch settings (`launch.json`),
