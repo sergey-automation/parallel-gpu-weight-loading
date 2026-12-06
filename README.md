@@ -10,6 +10,8 @@ In the tested multi-GPU configurations, enabling `--parallel-load`
 reduced model loading time by **2.88--3.71×** without changing prefill
 or decode throughput after the model was loaded.
 
+In the example below, parallel loading accelerated the main GPU weight transfer stage by **4.5×** while **reducing energy consumption by 2.38×**.
+
 ## Implementations
 
 The implementation source is maintained in the existing [TurboPrefill
@@ -98,6 +100,38 @@ Flash  OFF  ██████████████████████�
 
 The largest absolute improvement was Qwen3.8-Flash-Next: **6m 15s saved
 per model load**.
+
+### Power Consumption and Energy Efficiency
+
+Model: **Qwen3.6-35B-A3B Q8_0 — 6 GPUs.**
+
+| Loading stage | Standard, s | Parallel, s | Standard, W | Parallel, W |
+|---|---:|---:|---:|---:|
+| Initial initialization | 2.020 | 1.965 | — | — |
+| Tensor and buffer preparation | 17.478 | 21.454 | — | — |
+| **Main GPU weight transfer** | **184.865** | **41.262** | **235** | **442** |
+| Context and KV-cache initialization | 0.420 | 0.372 | — | — |
+| mmproj loading | 4.999 | 4.982 | — | — |
+| Final initialization | 0.472 | 0.465 | — | — |
+| **Total** | **210.254** | **70.500** | — | — |
+
+**Measurement conditions:**
+
+- Power consumption was measured directly at the AC wall outlet using an external power meter, including power supply losses.
+- System idle power without the monitor: 115 W.
+- System idle power with the monitor: 147 W.
+- Monitor power consumption: 32 W.
+- The table shows total system power consumption, including the monitor.
+
+#### Main GPU Weight Transfer — Energy Efficiency
+
+| Metric | Standard loading | Parallel loading | Result |
+|---|---:|---:|---|
+| Weight transfer time, s | 184.865 | 41.262 | **4.5× faster** |
+| Power consumption, W | 235 | 442 | +88.09% |
+| Energy consumption, Wh | 12.068 | 5.066 | **2.38× lower** |
+
+**Result:** Parallel loading accelerated the main GPU weight transfer stage by **4.5×** while **reducing energy consumption by 2.38×**.
 
 ### Parallel loading does not accelerate inference
 
