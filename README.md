@@ -133,7 +133,7 @@ Model: **Qwen3.6-35B-A3B Q8_0 — 6 GPUs.**
 
 **Result:** Parallel loading accelerated the main GPU weight transfer stage by **4.5×** while **reducing energy consumption by 2.38×**.
 
-### Parallel loading does not accelerate inference
+### Inference performance remains unchanged
 
 Parallel GPU Weight Loading acts during **startup/model loading only**.
 Once the model is loaded, prefill and decode throughput remain within
@@ -434,6 +434,10 @@ directories are published directly so `summary.md`, `results.csv`,
   by **2.88–3.71×** on the tested PCIe Gen1 ×1 multi-GPU system,
   saving **11m 32s** across four sequential model loads. It does
   **not** accelerate prefill or decode.
+- **Energy Efficiency:** Parallel GPU Weight Loading accelerated
+  the main GPU weight transfer stage by **4.5×** while
+  **reducing energy consumption by 2.38×**, based on total
+  system power measurements at the AC wall outlet.
 - **TurboPrefill** accelerated prefill by up to **3.28×** at 8192
   tokens in the tested configurations and did not materially change
   decode speed.
@@ -442,7 +446,4 @@ directories are published directly so `summary.md`, `results.csv`,
 - **TurboPrefill + MTP** still produced substantially faster prefill
   than standard TurboPrefill-OFF/MTP-OFF operation at every tested
   context length.
-- The GPUs were operated at a **90 W power limit instead of the stock
-  180 W limit**, and connected through **PCIe Gen1 ×1**, so benchmark
-  results should be interpreted in the context of this deliberately
-  constrained test platform.
+
